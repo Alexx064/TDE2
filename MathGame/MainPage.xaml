@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,20" Spacing="15">
+
+            <Label Text="Desafio Matemático"
+                   FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+            <!-- Imagem do topo mantida -->
+            <Image Source="mathlogo.png" Aspect="Center" 
+                   HorizontalOptions="Center" HeightRequest="80"/>
+
+            <!-- PAINEL DE CONFIGURAÇÃO -->
+            <VerticalStackLayout x:Name="layoutConfig" Spacing="10">
+                <Label Text="Escolha a Operação:" FontSize="14"/>
+                <Picker x:Name="pickerOperacao" SelectedIndex="0">
+                    <Picker.Items>
+                        <x:String>Todas (Aleatório)</x:String>
+                        <x:String>Adição (+)</x:String>
+                        <x:String>Subtração (-)</x:String>
+                        <x:String>Multiplicação (*)</x:String>
+                        <x:String>Divisão (÷)</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Label Text="Escolha a Dificuldade:" FontSize="14"/>
+                <Picker x:Name="pickerDificuldade" SelectedIndex="0">
+                    <Picker.Items>
+                        <x:String>Fácil (1-10)</x:String>
+                        <x:String>Médio (1-50)</x:String>
+                        <x:String>Difícil (1-100)</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Button x:Name="btIniciar" Text="Iniciar Partida" Clicked="btIniciar_Clicked" Margin="0,10,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- PAINEL DO JOGO -->
+            <VerticalStackLayout x:Name="layoutJogo" IsVisible="False" Spacing="15">
+
+                <!-- Progresso e Timer -->
+                <Label x:Name="lbProgresso" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center" Text="Questão 1 de 10"/>
+                <ProgressBar x:Name="barProgresso" Progress="0.1" ProgressColor="Blue"/>
+
+                <Label x:Name="lbTimer" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" Text="Tempo: 30s" TextColor="Green"/>
+                <Label x:Name="lbPontos" FontSize="18" HorizontalOptions="Center" Text="Pontos: 0"/>
+
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label x:Name="lb1" FontSize="36" Text="5"/>
+                    <Label x:Name="lb2" FontSize="36" Text="*"/>
+                    <Label x:Name="lb3" FontSize="36" Text="5"/>
+                </HorizontalStackLayout>
+
+                <Entry x:Name="txR" Placeholder="Digite a resposta aqui..." Keyboard="Numeric" HorizontalTextAlignment="Center"/>
+
+                <Button x:Name="btOK" Text="Conferir Resultado" Clicked="btOK_Clicked"/>
+
+                <!-- Imagem de resposta mantida exatamente como no código original -->
+                <Image x:Name="imR"
+                       Source="question.png"
+                       Aspect="Center"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HeightRequest="80"/>
+
+                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                    <Label x:Name="lbAcertou" FontSize="18" Text="Acertos: 0"/>
+                    <Label x:Name="lbErrou" FontSize="18" Text="Erros: 0"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
