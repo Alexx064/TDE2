@@ -61,11 +61,12 @@
                 <!-- Imagem de resposta mantida exatamente como no código original -->
                 <Image x:Name="imR"
                        Source="question.png"
-                       Aspect="Center"
+                       Aspect="AspectFit"
                        HorizontalOptions="Center"
                        VerticalOptions="Center"
-                       HeightRequest="80"/>
-
+                       HeightRequest="80"
+                       WidthRequest="80"/>
+                       
                 <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
                     <Label x:Name="lbAcertou" FontSize="18" Text="Acertos: 0"/>
                     <Label x:Name="lbErrou" FontSize="18" Text="Erros: 0"/>
